@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101619">
   <title>Pulse Relay</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script defer src="engine.js"></script>
-  <script defer src="game.js"></script>
+  <script defer src="game.js?v=2"></script>
 </head>
 <body>
   <div class="shell">
@@ -65,6 +65,7 @@
               <button type="submit" class="quiet-button">Save score</button>
             </form>
             <p id="save-feedback" class="save-feedback" role="status" hidden></p>
+            <p class="reset-note">Back to start in <span id="reset-seconds">20</span>s.</p>
           </section>
 
           <div class="controls">
@@ -73,6 +74,23 @@
           </div>
           <noscript><p class="noscript">Enable JavaScript in your browser to play.</p></noscript>
         </div>
+      </section>
+
+      <section id="chase" class="chase" aria-labelledby="chase-title" hidden>
+        <div class="chase-header">
+          <h1 id="chase-title">Record chase</h1>
+          <p id="chase-status" role="status">Ready for the next player</p>
+        </div>
+        <div class="chase-target">
+          <p id="chase-message">The next round appears here.</p>
+          <p id="chase-record" class="chase-record" hidden></p>
+          <div id="chase-track" class="time-track" aria-hidden="true" hidden><div id="chase-progress"></div></div>
+        </div>
+        <dl id="chase-stats" class="chase-stats" hidden>
+          <div><dt>Score</dt><dd id="chase-score">0</dd></div>
+          <div><dt>Best streak</dt><dd id="chase-streak">0</dd></div>
+          <div><dt>Time left</dt><dd id="chase-time">45s</dd></div>
+        </dl>
       </section>
 
       <aside class="leaderboard" aria-labelledby="leaderboard-title">
